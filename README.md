@@ -2,12 +2,17 @@
 
 **An AI-powered security scanner that helps developers identify vulnerabilities, exposed secrets, and vulnerable dependencies in their codebases.**
 
-GrepSec is a Python-based command-line security tool that combines established security scanners with optional Google Gemini AI analysis to make application security scanning more accessible to developers.
+GrepSec is a Python-based command-line application security tool that combines established security scanners with optional Google Gemini AI analysis to make security scanning more accessible to developers.
 
+GrepSec currently supports macOS, Linux, and Windows.
+
+If you encounter any issues, bugs, or unexpected behaviour, please feel free to report them through the GitHub Issues section. GrepSec is actively being monitored for potential issues, and your feedback will help improve its reliability and functionality.
+
+Contributions, feedback, and suggestions are always welcome!
 <details>
 <summary>Project status</summary>
 
-Currently published on **TestPyPI**. This is a testing release and not yet a production PyPI release.
+Published on **PyPI**. 
 
 </details>
 
@@ -29,6 +34,8 @@ GrepSec integrates three security scanning tools:
 - Optional AI-powered security analysis using Google Gemini.
 - Get additional explanations and insights for detected vulnerabilities.
 - Generate scanner-based reports without requiring an AI API key.
+- Your findings are yours - no one can access your findings, and using your own AI API key keeps everything safe.
+- All findings are filtered to ensure that secrets are redacted, and running simple scans doesn't reveal credentials, important information, etc.
 
 ## 🛠️ Tech Stack
 
@@ -49,16 +56,10 @@ GrepSec is currently available on **TestPyPI**.
 - Git
 - pip
 
-### Install from TestPyPI
+### Installation
 
 ```bash
-pip install -i https://test.pypi.org/simple/ grepsec
-```
-
-If you encounter missing dependencies because TestPyPI does not host all third-party packages, install them from the regular PyPI index:
-
-```bash
-pip install --extra-index-url https://pypi.org/simple/ -i https://test.pypi.org/simple/ grepsec
+pip install grepsec
 ```
 
 ## 🚀 Usage
