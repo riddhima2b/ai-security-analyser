@@ -9,6 +9,7 @@ on:
 jobs:
   test-windows:
     runs-on: windows-latest
+
     env:
       CI: "true"
 
@@ -21,7 +22,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install GrepSec from PyPI
+      - name: Install GrepSec from repository
         run: |
           python -m pip install --upgrade pip
           python -m pip install ./app
@@ -33,8 +34,21 @@ jobs:
         run: grepsec scan .
 
       - name: Check scanner installations
+        if: always()
         shell: pwsh
         run: |
-          Get-Command semgrep -ErrorAction SilentlyContinue
-          Get-Command gitleaks -ErrorAction SilentlyContinue
-          Get-Command osv-scanner -ErrorAction SilentlyContinue
+          $bin = "$env:USERPROFILE\.grepsec\bin"
+          Write-Host "Installed scanner binaries:"
+          if (Test-Path $bin) {
+            Get-ChildItem $bin -Recurse | Select-Object FullName
+          } else {
+            Write-Host "GrepSec binary directory not found."
+          }
+
+      - name: Upload GrepSec Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: grepsec-security-report
+          path: ai_report.md
+          if-no-files-found: warn
