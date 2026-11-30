@@ -54,9 +54,6 @@ DEPENDENCIES = {
     },
 }
 
-SEMGREP_EXECUTABLE = (
-    BIN_DIR / "semgrep" / "bin" / "semgrep"
-)
 
 def _executable_name(command: str) -> str:
     return command + ".exe" if os.name == "nt" else command
@@ -107,9 +104,7 @@ def check_dependencies() -> dict[str, dict[str, Any]]:
 
         # Use GrepSec-managed Semgrep executable
         if name.lower() == "semgrep":
-            executable = str(
-                BIN_DIR / "semgrep" / "bin" / "semgrep"
-            )
+            executable = str(SEMGREP_EXECUTABLE)
             if not Path(executable).is_file():
                 executable = None
 

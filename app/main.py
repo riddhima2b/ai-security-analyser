@@ -6,12 +6,16 @@ from test_gemini import analyser, generate_fallback_report
 from cloner import clone_repo
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-
+from utils.dependency_manager import setup_dependencies
 import shutil 
 
 
 def scan_repo_path(source=".",ai_enabled=False):
     cloned = None
+    if not setup_dependencies():
+        raise RuntimeError(
+            "Required security dependencies are unavailable."
+        )
 
     if Path(source).expanduser().is_dir():
         repo_path = str(Path(source).expanduser().resolve())
