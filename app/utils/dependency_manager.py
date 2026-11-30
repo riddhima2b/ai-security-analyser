@@ -15,11 +15,12 @@ import urllib.request
 import zipfile
 from pathlib import Path
 from typing import Any
-from platform_detect import get_platform
 import ssl
 import certifi
 import urllib.request
 import urllib.error
+from .platform_detect import get_platform
+
 # GrepSec-managed binaries live here. No global PATH changes are required.
 BIN_DIR = Path.home() / ".grepsec" / "bin"
 BIN_DIR.mkdir(parents=True, exist_ok=True)
