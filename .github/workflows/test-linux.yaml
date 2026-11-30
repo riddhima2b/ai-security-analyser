@@ -1,0 +1,57 @@
+
+name: GrepSec Linux Test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+ 
+jobs:
+  test-linux:
+    name: Test on Ubuntu
+    runs-on: ubuntu-latest
+
+    env:
+      CI: "true"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Upgrade pip
+        run: python -m pip install --upgrade pip
+
+      - name: Install GrepSec from repository
+        run: python -m pip install ./app
+
+      - name: Check GrepSec CLI
+        run: grepsec --help
+
+      - name: Run security scan
+        run: grepsec scan .
+
+      - name: Debug installed binaries
+        if: always()
+        shell: bash
+        run: |
+          BIN="$HOME/.grepsec/bin"
+          echo "Checking GrepSec binaries..."
+          if [ -d "$BIN" ]; then
+            find "$BIN" -type f
+          else
+            echo "GrepSec binary directory not found."
+          fi
+
+      - name: Upload GrepSec Security Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: grepsec-report-linux
+          path: ai_report.md
+          if-no-files-found: warn
+          retention-days: 7
