@@ -3,12 +3,16 @@ import subprocess
 import shutil
 from pathlib import Path
 import json
+from utils.platform_detect import get_platform
 def gitLeaksScan(path="."):
     report_path = Path("gitleaks-report.json")
     report_path.parent.mkdir(parents=True, exist_ok=True)
+    system, arch = get_platform()
 
     # First check managed installation
-    gitleaks = Path.home() / ".grepsec" / "bin" / "gitleaks"
+    gitleaks = Path.home() / ".grepsec" / "bin" / (
+    "gitleaks.exe" if system == "windows" else "gitleaks"
+)
 
     # Fall back to system PATH
     if not gitleaks.exists():

@@ -2,11 +2,14 @@ import subprocess
 import json
 import shutil
 from pathlib import Path
-
+from utils.platform_detect import get_platform
 def osv_scan(path="."):
 
     findings = []
-    osv_scanner = Path.home() / ".grepsec" / "bin" / "osv-scanner"
+    system, arch = get_platform()
+    osv_scanner = Path.home() / ".grepsec" / "bin" / (
+    "osv-scanner.exe" if system == "windows" else "osv-scanner"
+)
     if not osv_scanner.exists():
         system_scanner = shutil.which("osv-scanner")
 

@@ -3,11 +3,11 @@ import json
 import shutil
 import os
 from pathlib import Path
-
+from utils.dependency_manager import SEMGREP_EXECUTABLE
 def semgrepScan(path="."):
     findings = []
 
-    semgrep = (Path.home()/ ".grepsec"/ "bin"/ "semgrep"/ "bin"/ "semgrep")
+    semgrep = SEMGREP_EXECUTABLE
 
     if not semgrep.exists():
         system_semgrep = shutil.which("semgrep")
