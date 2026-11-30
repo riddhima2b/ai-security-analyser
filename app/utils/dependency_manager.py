@@ -185,6 +185,9 @@ def prompt_installation(missing_dependencies: list[str]) -> list[str]:
     print("\nRequired dependencies missing:\n")
     for dependency in missing_dependencies:
         print(f"  [MISSING] {dependency}")
+    if os.getenv("CI") == "true":
+        print("\nCI environment detected. Installing automatically.")
+        return missing_dependencies
 
     while True:
         choice = input(
